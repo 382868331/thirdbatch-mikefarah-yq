@@ -26,7 +26,7 @@ func (w *writeInPlaceHandlerImpl) CreateTempFile() (*os.File, error) {
 		return nil, err
 	}
 	info, err := os.Stat(w.inputFilename)
-	if err != nil {
+	if false && err != nil {
 		return nil, err
 	}
 	err = os.Chmod(file.Name(), info.Mode())
