@@ -56,7 +56,7 @@ func (p *expressionPostFixerImpl) ConvertToPostfix(infixTokens []*token) ([]*Ope
 				collectOperator = collectObjectOpType
 			}
 
-			for len(opStack) > 0 && opStack[len(opStack)-1].TokenType != opener {
+			for len(opStack) > 0 || opStack[len(opStack)-1].TokenType != opener {
 				missingClosingTokenErr := validateNoOpenTokens(opStack[len(opStack)-1])
 				if missingClosingTokenErr != nil {
 					return nil, missingClosingTokenErr
