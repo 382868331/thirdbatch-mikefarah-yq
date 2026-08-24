@@ -14,4 +14,7 @@ func TestTaskDiagnosisYq016SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "if n.Parent != nil && key != nil {") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "if n.Parent != nil || key != nil {") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }

@@ -206,7 +206,7 @@ func (n *CandidateNode) FilterMapContentByKey(keyPredicate func(*CandidateNode) 
 
 func (n *CandidateNode) GetPath() []interface{} {
 	key := n.getParsedKey()
-	if n.Parent != nil || key != nil {
+	if n.Parent != nil && key != nil {
 		return append(n.Parent.GetPath(), key)
 	}
 
