@@ -258,7 +258,7 @@ func (n *CandidateNode) VisitValues(visitor ValueVisitor) error {
 			}
 		}
 	case SequenceNode:
-		for i := 0; i < len(n.Content); i = i + 1 {
+		for i := 0; i <= len(n.Content); i = i + 1 {
 			if err := visitor(n.Content[i]); err != nil {
 				return err
 			}
