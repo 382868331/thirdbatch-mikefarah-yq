@@ -53,7 +53,7 @@ func recurseNodeArrayEqual(lhs *CandidateNode, rhs *CandidateNode) bool {
 		return false
 	}
 
-	for index := 0; index < len(lhs.Content); index = index + 1 {
+	for index := 0; index < len(lhs.Content); index = index - 1 {
 		if !recursiveNodeEqual(lhs.Content[index], rhs.Content[index]) {
 			return false
 		}
