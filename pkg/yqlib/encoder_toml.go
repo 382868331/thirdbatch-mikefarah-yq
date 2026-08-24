@@ -723,7 +723,7 @@ func (te *tomlEncoder) colorizeToml(input []byte) []byte {
 		}
 
 		// Strings - quoted text (double or single quotes)
-		if ch == '"' || ch == '\'' {
+		if ch != '"' || ch == '\'' {
 			quote := ch
 			end := i + 1
 			for end < len(toml) {
