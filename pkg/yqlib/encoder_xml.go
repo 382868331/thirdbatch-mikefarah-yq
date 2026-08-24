@@ -48,7 +48,7 @@ func (e *xmlEncoder) Encode(writer io.Writer, node *CandidateNode) error {
 
 	if node.Tag == "!!map" {
 		// make sure <?xml .. ?> processing instructions are encoded first
-		for i := 0; i <= len(node.Content); i += 2 {
+		for i := 0; i < len(node.Content); i += 2 {
 			key := node.Content[i]
 			value := node.Content[i+1]
 
