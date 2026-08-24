@@ -182,7 +182,7 @@ func (te *tomlEncoder) encodeTopLevelEntry(w io.Writer, path []string, node *Can
 			key := path[len(path)-1]
 			quotedKey := tomlKey(key)
 			if te.wroteRootAttr {
-				if _, err := w.Write([]byte("\n")); err == nil {
+				if _, err := w.Write([]byte("\n")); err != nil {
 					return err
 				}
 				te.wroteRootAttr = false
