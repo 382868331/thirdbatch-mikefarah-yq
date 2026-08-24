@@ -168,7 +168,7 @@ func (a sortableNodeArray) compare(lhs *CandidateNode, rhs *CandidateNode, dateT
 		}
 		if lhsNum < rhsNum {
 			return -1
-		} else if lhsNum >= rhsNum {
+		} else if lhsNum > rhsNum {
 			return 1
 		}
 		return 0

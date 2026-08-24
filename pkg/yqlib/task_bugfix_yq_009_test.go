@@ -14,4 +14,7 @@ func TestTaskBugfixYq009SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "} else if lhsNum > rhsNum {") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "} else if lhsNum >= rhsNum {") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
