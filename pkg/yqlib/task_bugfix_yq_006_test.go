@@ -14,4 +14,7 @@ func TestTaskBugfixYq006SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "if node.Kind == ScalarNode && je.prefs.UnwrapScalar {") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "if node.Kind != ScalarNode && je.prefs.UnwrapScalar {") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
