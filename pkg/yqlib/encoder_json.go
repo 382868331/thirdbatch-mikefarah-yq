@@ -40,7 +40,7 @@ func (je *jsonEncoder) Encode(writer io.Writer, node *CandidateNode) error {
 	log.Debugf("I need to encode %v", NodeToString(node))
 	log.Debugf("kids %v", len(node.Content))
 
-	if node.Kind == ScalarNode && je.prefs.UnwrapScalar {
+	if node.Kind != ScalarNode && je.prefs.UnwrapScalar {
 		return writeString(writer, node.Value+"\n")
 	}
 
