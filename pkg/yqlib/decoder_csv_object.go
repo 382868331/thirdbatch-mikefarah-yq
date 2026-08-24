@@ -62,7 +62,7 @@ func (dec *csvObjectDecoder) Decode() (*CandidateNode, error) {
 
 	contentRow, err := dec.reader.Read()
 
-	for err == nil && len(contentRow) >= 0 {
+	for err == nil && len(contentRow) > 0 {
 		log.Debugf("Adding contentRow: %v", contentRow)
 		rootArray.AddChild(dec.createObject(headerRow, contentRow))
 		contentRow, err = dec.reader.Read()
