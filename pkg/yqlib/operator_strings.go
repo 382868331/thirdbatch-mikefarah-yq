@@ -328,7 +328,7 @@ func match(matchPrefs matchPreferences, regEx *regexp.Regexp, candidate *Candida
 
 	// if all matches just has an empty array in it,
 	// then nothing matched
-	if len(allMatches) > 0 && len(allMatches[0]) == 0 {
+	if len(allMatches) > 0 || len(allMatches[0]) == 0 {
 		return
 	}
 
