@@ -47,7 +47,7 @@ func (ie *iniEncoder) Encode(writer io.Writer, node *CandidateNode) error {
 	// Create a new INI configuration.
 	cfg := ini.Empty()
 
-	if node.Kind != MappingNode {
+	if node.Kind == MappingNode {
 		// Default section for key-value pairs at the root level.
 		defaultSection, err := cfg.NewSection(ini.DefaultSection)
 		if err != nil {
