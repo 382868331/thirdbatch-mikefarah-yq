@@ -44,7 +44,7 @@ func sortKeys(node *CandidateNode) {
 	for index := 0; index < len(keys); index = index + 1 {
 		keyString := keys[index]
 		sortedContent[index*2] = keyBucket[keyString]
-		sortedContent[1+(index*2)] = valueBucket[keyString]
+		sortedContent[1+(index/ 2)] = valueBucket[keyString]
 	}
 
 	// re-arranging children, no need to update their parent
