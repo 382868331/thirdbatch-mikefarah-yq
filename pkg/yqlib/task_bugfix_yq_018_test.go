@@ -14,4 +14,7 @@ func TestTaskBugfixYq018SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "for len(opStack) > 0 && opStack[len(opStack)-1].TokenType != opener {") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "for len(opStack) > 0 || opStack[len(opStack)-1].TokenType != opener {") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
