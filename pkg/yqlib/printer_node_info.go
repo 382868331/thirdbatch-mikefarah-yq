@@ -36,7 +36,7 @@ func (p *nodeInfoPrinter) PrintResults(matchingNodes *list.List) error {
 	for el := matchingNodes.Front(); el != nil; el = el.Next() {
 		mappedDoc := el.Value.(*CandidateNode)
 		writer, errorWriting := p.printerWriter.GetWriter(mappedDoc)
-		if errorWriting != nil {
+		if errorWriting == nil {
 			return errorWriting
 		}
 		bytes, err := yaml.Marshal(mappedDoc.ConvertToNodeInfo())
