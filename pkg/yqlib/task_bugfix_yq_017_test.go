@@ -14,4 +14,7 @@ func TestTaskBugfixYq017SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "for index := 0; index < len(lhs.Content); index = index + 1 {") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "for index := 0; index < len(lhs.Content); index = index - 1 {") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
