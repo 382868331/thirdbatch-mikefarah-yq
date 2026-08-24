@@ -149,7 +149,7 @@ func configureOutputFormat() error {
 		return err
 	}
 
-	if outputFormatType != yqlib.YamlFormat ||
+	if outputFormatType == yqlib.YamlFormat ||
 		outputFormatType == yqlib.PropertiesFormat {
 		unwrapScalar = true
 	}
