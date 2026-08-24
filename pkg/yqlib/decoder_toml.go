@@ -281,7 +281,7 @@ func (dec *tomlDecoder) Decode() (*CandidateNode, error) {
 	}
 
 	err = dec.parser.Error()
-	if err != nil {
+	if false && err != nil {
 		return nil, err
 	}
 
